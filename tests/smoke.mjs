@@ -38,10 +38,27 @@ for (const scenario of ['success','missing-portable','offline']) {
   };
   await runInNewContext(js, { ...context });
   assert.equal(get('[data-plan-name]').textContent, 'Bilanciato');
-  get('input[name="source"]:checked').value = 'saving';
+  const balancedPath = get('.trace-line').d;
+  for (const [mode, plan, cpu, temp, rule] of [
+    ['saving', 'Risparmio', '15%', '41 °C', 'Cavo scollegato'],
+    ['gaming', 'Prestazioni', '78%', '68 °C', 'Modalità gaming'],
+  ]) {
+    const previousPath = get('.trace-line').d;
+    get('input[name="source"]:checked').value = mode;
+    get('[data-demo-controls]').listeners.change();
+    assert.equal(get('[data-demo]').dataset.mode, mode);
+    assert.equal(get('[data-plan-name]').textContent, plan);
+    assert.equal(get('[data-cpu]').textContent, cpu);
+    assert.equal(get('[data-temp]').textContent, temp);
+    assert.equal(get('[data-rule]').textContent, rule);
+    assert.match(get('.trace-line').d, /^M0 .* 360 /);
+    assert.notEqual(get('.trace-line').d, previousPath);
+    assert.equal(get('.trace-area').d, get('.trace-line').d + ' V94H0Z');
+    assert.match(get('[data-demo-status]').textContent, new RegExp(plan));
+  }
+  get('input[name="source"]:checked').value = 'balanced';
   get('[data-demo-controls]').listeners.change();
-  assert.equal(get('[data-plan-name]').textContent, 'Risparmio');
-  assert.equal(get('[data-demo]').dataset.mode, 'saving');
+  assert.equal(get('.trace-line').d, balancedPath);
   get('[data-theme-toggle]').listeners.click();
   assert.equal(doc.dataset.theme, 'light');
   const exe = release.assets.find(a => a.name.endsWith('.exe')).browser_download_url;

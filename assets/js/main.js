@@ -28,20 +28,54 @@ systemTheme.addEventListener('change', () => {
 const demo = $('[data-demo]');
 const controls = $('[data-demo-controls]');
 controls.hidden = false;
+const scenarios = {
+  balanced: {
+    plan: 'Bilanciato', source: 'Rete elettrica', cpu: '32%', temp: '49 °C', rule: 'Uso quotidiano',
+    activity: [24, 33, 39, 29, 49, 40, 45, 29, 32],
+    status: 'Con il cavo collegato, è attivo il piano Bilanciato.',
+  },
+  saving: {
+    plan: 'Risparmio', source: 'Batteria', cpu: '15%', temp: '41 °C', rule: 'Cavo scollegato',
+    activity: [13, 19, 16, 22, 16, 21, 17, 13, 15],
+    status: 'Cavo scollegato: la regola attiva il piano Risparmio.',
+  },
+  gaming: {
+    plan: 'Prestazioni', source: 'Gioco attivo', cpu: '78%', temp: '68 °C', rule: 'Modalità gaming',
+    activity: [34, 52, 48, 69, 58, 72, 81, 69, 78],
+    status: 'Gioco rilevato: la regola attiva il piano Prestazioni.',
+  },
+};
+function chartPath(activity) {
+  const y = (pct) => 92 - pct * .88;
+  return activity.slice(1).reduce((path, pct, i) => {
+    const x = i * 45;
+    return path + ` C${x + 22.5} ${y(activity[i])} ${x + 22.5} ${y(pct)} ${x + 45} ${y(pct)}`;
+  }, `M0 ${y(activity[0])}`);
+}
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let previousMode;
 function updateDemo() {
   const mode = $('input[name="source"]:checked').value;
-  const saving = mode === 'saving';
+  const { plan, source, cpu, temp, rule, activity, status } = scenarios[mode];
   demo.dataset.mode = mode;
-  $('[data-source]').textContent = saving ? 'Batteria' : 'Rete elettrica';
-  $('[data-plan-name]').textContent = saving ? 'Risparmio' : 'Bilanciato';
-  $('[data-demo-status]').textContent = saving
-    ? 'Cavo scollegato: la regola attiva il piano Risparmio.'
-    : 'Con il cavo collegato, è attivo il piano Bilanciato.';
+  $('[data-source]').textContent = source;
+  $('[data-plan-name]').textContent = plan;
+  $('[data-cpu]').textContent = cpu;
+  $('[data-temp]').textContent = temp;
+  $('[data-rule]').textContent = rule;
+  $('[data-demo-status]').textContent = status;
+  const path = chartPath(activity);
+  $('.trace-line').setAttribute('d', path);
+  $('.trace-area').setAttribute('d', path + ' V94H0Z');
+  if (previousMode && !reduceMotion.matches) {
+    $('.trace').animate?.([{opacity: .45}, {opacity: 1}], {duration: 360, easing: 'ease-out'});
+  }
+  previousMode = mode;
 }
 controls.addEventListener('change', updateDemo);
 updateDemo();
 
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if ('IntersectionObserver' in window && !reduceMotion.matches) {
   const observer = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting) continue;

@@ -2,7 +2,7 @@
 
 Landing page di [VoltManager](https://github.com/Albix4563/VoltManager), l’app per Windows 10 e 11 che gestisce piani energetici e monitoraggio hardware.
 
-Sito statico: HTML, CSS e JavaScript nativi, senza build o dipendenze runtime. La demo simula un cambio di piano e non accede al dispositivo. Le animazioni rispettano le preferenze di movimento ridotto.
+Sito statico: HTML, CSS e JavaScript nativi, senza build o dipendenze runtime. La demo simula tre scenari e aggiorna grafico, metriche e piano e non accede al dispositivo. Le animazioni rispettano le preferenze di movimento ridotto.
 
 ## Anteprima locale
 

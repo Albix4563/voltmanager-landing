@@ -34,13 +34,14 @@
         <a class="button button-outline" href="#download">Scarica</a>
       </div>
     </div>
+    <div class="page-progress" aria-hidden="true"></div>
   </header>
   <main id="contenuto">
     <section class="hero wrap" aria-labelledby="titolo">
       <div class="intro">
         <p class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z" fill="currentColor" stroke="none"/></svg>Gratis e open source per Windows</p>
         <h1 id="titolo">Il piano giusto,<br> <em>al momento giusto.</em></h1>
-        <p class="lead">VoltManager cambia piano energetico quando stacchi il cavo o avvii un gioco. Tu scegli le regole, lui le applica.</p>
+        <p class="lead">VoltManager cambia piano energetico quando stacchi il cavo o avvii un gioco. Vedi cosa succede nella demo: passa dalla scrivania alla batteria, poi avvia un gioco.</p>
         <div class="actions">
           <a class="button primary" href="https://github.com/Albix4563/VoltManager/releases/latest" data-installer>Scarica per Windows</a>
           <a class="button button-outline" href="https://github.com/Albix4563/VoltManager">Codice su GitHub</a>
@@ -49,25 +50,41 @@
       </div>
       <figure class="preview">
         <div class="window" data-demo data-mode="balanced">
-          <div class="window-bar"><span class="window-brand"><img src="assets/img/project_logo.png" alt="" width="22" height="22">VoltManager</span><span class="window-label">DEMO</span></div>
+          <div class="window-bar"><span class="window-brand"><img src="assets/img/project_logo.png" alt="" width="22" height="22">VoltManager</span><span class="window-label">SIMULATORE</span></div>
+          <div class="console-body">
+          <div class="console-rail" aria-hidden="true">
+            <svg class="rail-active" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16m-10 0v10"/></svg>
+          </div>
           <div class="dashboard">
             <div class="dash-head"><div><p class="label">GESTIONE ENERGIA</p><p class="dash-title">Piano attivo</p></div><span class="pill" data-source>Rete elettrica</span></div>
             <p class="plan" data-plan-name>Bilanciato</p>
-            <svg class="trace" viewBox="0 0 360 94" preserveAspectRatio="none" aria-hidden="true">
-              <defs><linearGradient id="trace-fill" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".25"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
-              <path class="gridline" d="M0 22H360M0 47H360M0 72H360"/>
-              <path class="trace-area" d="M0 72 C28 72 43 54 63 54 S94 65 116 65 S147 36 173 36 S200 51 228 51 S269 23 291 23 S314 39 333 39 S351 28 360 21 V94H0Z"/>
-              <path class="trace-line" d="M0 72 C28 72 43 54 63 54 S94 65 116 65 S147 36 173 36 S200 51 228 51 S269 23 291 23 S314 39 333 39 S351 28 360 21"/>
-            </svg>
+            <div class="chart">
+              <div class="chart-head"><span>Attività CPU</span><strong data-cpu>32%</strong></div>
+              <svg class="trace" viewBox="0 0 360 94" preserveAspectRatio="none" aria-hidden="true">
+                <defs><linearGradient id="trace-fill" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".29"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+                <path class="gridline" d="M0 22H360M0 47H360M0 72H360"/>
+                <path class="trace-area" d="M0 71 Q30 68 45 63 T90 57 T135 66 T180 48 T225 56 T270 52 T315 66 T360 64 V94H0Z"/>
+                <path class="trace-line" d="M0 71 Q30 68 45 63 T90 57 T135 66 T180 48 T225 56 T270 52 T315 66 T360 64"/>
+              </svg>
+              <div class="chart-foot"><span>60 s fa</span><span>Ora</span></div>
+            </div>
+            <dl class="metrics">
+              <div><dt>Temperatura CPU</dt><dd data-temp>49 °C</dd></div>
+              <div><dt>Regola applicata</dt><dd data-rule>Uso quotidiano</dd></div>
+            </dl>
             <fieldset class="segments" data-demo-controls hidden>
-              <legend class="sr-only">Simula la fonte di alimentazione</legend>
-              <label><input type="radio" name="source" value="balanced" checked><span>Collegato alla rete</span></label>
+              <legend class="sr-only">Scegli uno scenario simulato</legend>
+              <label><input type="radio" name="source" value="balanced" checked><span>Alla scrivania</span></label>
               <label><input type="radio" name="source" value="saving"><span>A batteria</span></label>
+              <label><input type="radio" name="source" value="gaming"><span>In gioco</span></label>
             </fieldset>
             <p class="note demo-note" data-demo-status role="status">Con il cavo collegato, è attivo il piano Bilanciato.</p>
           </div>
+          </div>
         </div>
-        <figcaption class="note">Demo illustrativa. Non legge né modifica le impostazioni del dispositivo.</figcaption>
+        <figcaption class="note">Grafico e valori simulati. La demo non accede al tuo dispositivo.</figcaption>
       </figure>
     </section>
 
@@ -77,14 +94,17 @@
         <article class="card" id="gaming" data-reveal>
           <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></svg>
           <h3>Piani automatici</h3><p>Passa da Risparmio a Prestazioni in base all’alimentazione, ai giochi o al carico della CPU.</p>
+          <div class="feature-visual profiles" aria-hidden="true"><span>Risparmio</span><span>Bilanciato</span><span>Prestazioni</span></div>
         </article>
         <article class="card" id="monitoraggio" data-reveal>
           <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
           <h3>Monitoraggio hardware</h3><p>Tieni d’occhio CPU, GPU, RAM, disco e temperature. I sensori disponibili dipendono dall’hardware.</p>
+          <div class="feature-visual mini-monitor" aria-hidden="true"><span>CPU</span><i style="--level:65%"></i><span>GPU</span><i style="--level:42%"></i><span>RAM</span><i style="--level:55%"></i></div>
         </article>
         <article class="card" id="widget" data-reveal>
           <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
           <h3>Widget sul desktop</h3><p>Scegli cosa tenere in vista: orologio, calendario, temperature o piano energetico attivo.</p>
+          <div class="feature-visual mini-widgets" aria-hidden="true"><span>18:42</span><span>52 °C</span></div>
         </article>
       </div>
     </section>
@@ -93,9 +113,9 @@
       <div class="wrap section flow">
         <header class="section-head" data-reveal><p class="eyebrow">Come funziona</p><h2 id="titolo-come">Le regole le decidi tu.</h2><p>Le automazioni sono facoltative: puoi sempre cambiare piano a mano.</p></header>
         <ol class="steps">
-          <li data-reveal><h3>Installa VoltManager</h3><p>Usa l’installer oppure estrai la versione portable.</p></li>
-          <li data-reveal><h3>Scegli quando cambiare piano</h3><p>Ad esempio: Risparmio a batteria, Prestazioni quando giochi.</p></li>
-          <li data-reveal><h3>Controlla cosa succede</h3><p>Vedi il piano attivo nell’app o direttamente sul desktop.</p></li>
+          <li data-reveal><p class="step-tag">Condizione</p><h3>Rileva un cambiamento</h3><p>Scolleghi l’alimentatore, avvii un gioco o cambia il carico della CPU.</p></li>
+          <li data-reveal><p class="step-tag">Regola</p><h3>Applica il profilo che hai scelto</h3><p>Puoi impostare comportamenti diversi per batteria, alimentazione e gaming.</p></li>
+          <li data-reveal><p class="step-tag">Risultato</p><h3>Mostra il piano attivo</h3><p>Lo controlli nell’app o da un widget sul desktop.</p></li>
         </ol>
       </div>
     </section>
