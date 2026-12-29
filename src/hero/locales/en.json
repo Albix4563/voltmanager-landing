@@ -11,8 +11,15 @@
   "dashboard": "Overview",
   "demo": "Demo",
   "active": "Active plan",
-  "cpu": "CPU usage",
   "example": "Interactive demo · Sample values",
   "pause": "Pause animation",
-  "play": "Resume animation"
+  "play": "Resume animation",
+  "monitoring": "Monitoring",
+  "powerPlans": "Plans",
+  "automations": "Automations",
+  "settings": "Settings",
+  "quick": "Demo quick controls",
+  "readings": "Sample readings",
+  "disk": "Disk",
+  "awake": "Keep awake"
 }

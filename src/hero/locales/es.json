@@ -11,8 +11,15 @@
   "dashboard": "Vista general",
   "demo": "Demo",
   "active": "Plan activo",
-  "cpu": "Uso de CPU",
   "example": "Demo interactiva · Valores de ejemplo",
   "pause": "Pausar animación",
-  "play": "Reanudar animación"
+  "play": "Reanudar animación",
+  "monitoring": "Monitorización",
+  "powerPlans": "Planes",
+  "automations": "Automatizaciones",
+  "settings": "Ajustes",
+  "quick": "Controles rápidos de la demo",
+  "readings": "Lecturas de ejemplo",
+  "disk": "Disco",
+  "awake": "Mantener activo"
 }

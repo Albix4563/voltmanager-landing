@@ -11,8 +11,15 @@
   "dashboard": "概览",
   "demo": "演示",
   "active": "当前计划",
-  "cpu": "CPU 使用率",
   "example": "交互式演示 · 示例数据",
   "pause": "暂停动画",
-  "play": "继续动画"
+  "play": "继续动画",
+  "monitoring": "监控",
+  "powerPlans": "电源计划",
+  "automations": "自动化",
+  "settings": "设置",
+  "quick": "演示快捷操作",
+  "readings": "示例读数",
+  "disk": "磁盘",
+  "awake": "保持唤醒"
 }

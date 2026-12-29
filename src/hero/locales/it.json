@@ -11,8 +11,15 @@
   "dashboard": "Panoramica",
   "demo": "Demo",
   "active": "Piano attivo",
-  "cpu": "Utilizzo CPU",
   "example": "Demo interattiva · Valori di esempio",
   "pause": "Pausa animazione",
-  "play": "Riprendi animazione"
+  "play": "Riprendi animazione",
+  "monitoring": "Monitoraggio",
+  "powerPlans": "Piani",
+  "automations": "Automazioni",
+  "settings": "Impostazioni",
+  "quick": "Comandi rapidi della demo",
+  "readings": "Letture di esempio",
+  "disk": "Disco",
+  "awake": "Mantieni attivo"
 }

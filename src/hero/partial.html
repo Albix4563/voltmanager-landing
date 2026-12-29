@@ -1,4 +1,21 @@
 <section id="overview" data-section class="hero" data-plan="balanced">
+  <div class="hero-field" aria-hidden="true">
+        <svg class="static-field" viewBox="0 0 1440 760" preserveAspectRatio="none">
+          <path class="base-wire" d="M-36 650 C180 520 470 725 625 535 S730 390 822 368 M170 -12 C420 22 690 130 822 368 M1460 30 C1330 100 1250 60 1195 274 M1290 782 C1190 555 1330 470 1195 370"/>
+          <path class="extra-wire" d="M-36 641 C180 517 470 709 625 526 S730 391 822 368 M197 -12 C449 27 690 142 822 368 M1460 48 C1330 109 1250 80 1195 274 M1306 782 C1190 549 1330 474 1195 370"/>
+          <path class="fast-wire" d="M-36 632 C180 514 470 693 625 517 S730 392 822 368 M224 -12 C478 32 690 154 822 368 M1460 66 C1330 118 1250 100 1195 274 M1322 782 C1190 543 1330 478 1195 370"/>
+          <path class="base-wire" d="M-36 623 C180 511 470 677 625 508 S730 393 822 368 M251 -12 C507 37 690 166 822 368 M1460 84 C1330 127 1250 120 1195 274 M1338 782 C1190 537 1330 482 1195 370"/>
+          <path class="extra-wire" d="M-36 614 C180 508 470 661 625 499 S730 394 822 368 M278 -12 C536 42 690 178 822 368 M1460 102 C1330 136 1250 140 1195 274 M1354 782 C1190 531 1330 486 1195 370"/>
+          <path class="fast-wire" d="M-36 605 C180 505 470 645 625 490 S730 395 822 368 M305 -12 C565 47 690 190 822 368 M1460 120 C1330 145 1250 160 1195 274 M1370 782 C1190 525 1330 490 1195 370"/>
+          <path class="base-wire" d="M-36 596 C180 502 470 629 625 481 S730 396 822 368 M332 -12 C594 52 690 202 822 368 M1460 138 C1330 154 1250 180 1195 274 M1386 782 C1190 519 1330 494 1195 370"/>
+          <path class="extra-wire" d="M-36 587 C180 499 470 613 625 472 S730 397 822 368 M359 -12 C623 57 690 214 822 368 M1460 156 C1330 163 1250 200 1195 274 M1402 782 C1190 513 1330 498 1195 370"/>
+          <path class="fast-wire" d="M-36 578 C180 496 470 597 625 463 S730 398 822 368 M386 -12 C652 62 690 226 822 368 M1460 174 C1330 172 1250 220 1195 274 M1418 782 C1190 507 1330 502 1195 370"/>
+          <path class="base-wire" d="M-36 569 C180 493 470 581 625 454 S730 399 822 368 M413 -12 C681 67 690 238 822 368 M1460 192 C1330 181 1250 240 1195 274 M1434 782 C1190 501 1330 506 1195 370"/>
+          <path class="extra-wire" d="M-36 560 C180 490 470 565 625 445 S730 400 822 368 M440 -12 C710 72 690 250 822 368 M1460 210 C1330 190 1250 260 1195 274 M1450 782 C1190 495 1330 510 1195 370"/>
+          <path class="fast-wire" d="M-36 551 C180 487 470 549 625 436 S730 401 822 368 M467 -12 C739 77 690 262 822 368 M1460 228 C1330 199 1250 280 1195 274 M1466 782 C1190 489 1330 514 1195 370"/>
+          <path class="base-wire" d="M-36 542 C180 484 470 533 625 427 S730 402 822 368 M494 -12 C768 82 690 274 822 368 M1460 246 C1330 208 1250 300 1195 274 M1482 782 C1190 483 1330 518 1195 370"/>
+        </svg><canvas></canvas>
+  </div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="hero-kicker"><span aria-hidden="true" class="hero-led"></span>{{platform}}</p>
@@ -15,23 +32,26 @@
       </fieldset>
     </div>
     <div class="hero-scene">
-      <div class="hero-field" aria-hidden="true">
-        <svg class="static-field" viewBox="0 0 800 520" preserveAspectRatio="none">
-          <defs><path id="wire-fan" d="M-90 507C55 503 37 199 314 266S617 281 886 7 M-90 509C58 510 65 235 314 266S638 304 886 25 M-90 512C63 527 81 265 314 266S670 320 886 45 M-90 515C70 544 102 302 314 266S694 320 886 69 M-90 520C78 565 120 334 314 266S712 320 886 95"/></defs>
-          <use href="#wire-fan"/><use class="extra-wires" href="#wire-fan" transform="translate(0 10)"/><use class="fast-wires" href="#wire-fan" transform="translate(0 -10)"/>
-        </svg><canvas></canvas>
-      </div>
       <div class="window-wrap">
         <div class="demo-window" role="group" aria-labelledby="demo-caption">
           <div class="demo-chrome"><span><img src="{{root}}assets/mark.svg" alt="" width="24" height="24">VoltManager</span><i aria-hidden="true">─ &nbsp; □ &nbsp; ×</i></div>
+          <div class="demo-nav" aria-hidden="true"><b>{{dashboard}}</b><span>{{monitoring}}</span><span>{{powerPlans}}</span><span>{{automations}}</span><span>{{settings}}</span></div>
           <div class="demo-body">
             <div class="demo-eyebrow"><span>{{dashboard}}</span><span class="demo-badge">{{demo}}</span></div>
             <p class="demo-label">{{active}}</p>
             <div class="demo-state"><span data-state-name aria-live="polite" aria-atomic="true">{{balanced}}</span><span class="demo-index" aria-hidden="true"><i></i><i></i><i></i></span></div>
-            <div class="demo-sample">
-              <div><span>{{cpu}}</span><strong>24<span>%</span></strong></div>
-              <svg aria-hidden="true" viewBox="0 0 220 42" preserveAspectRatio="none"><path class="sample-grid" d="M0 11H220M0 30H220"/><path class="sample-trace" d="M0 31h12l3-4 4 2h10l4-8 4 6h12l5-3 4 2h8l6-12 5 10 5-3 6 4h13l6-5 5 3 5-12 4 8h9l5-2 5 4 6-2 6 1 4-9 4 8h10l5-7 6 4 5-2 5 4h9l6-5 4 3h7l4-2h10"/></svg>
-            </div>
+            <fieldset class="inner-pick" hidden><legend class="sr">{{quick}}</legend>
+              <label><input type="radio" name="window-plan" value="saver"><span>{{saver}}</span></label>
+              <label><input type="radio" name="window-plan" value="balanced" checked><span>{{balanced}}</span></label>
+              <label><input type="radio" name="window-plan" value="performance"><span>{{performance}}</span></label>
+            </fieldset>
+            <div class="demo-sample"><p>{{readings}}</p><dl class="meter-grid">
+              <div><dt>CPU</dt><dd><span data-reading="cpu">24</span>%</dd><i aria-hidden="true" style="--level:24%"></i></div>
+              <div><dt>GPU</dt><dd><span data-reading="gpu">17</span>%</dd><i aria-hidden="true" style="--level:17%"></i></div>
+              <div><dt>RAM</dt><dd><span data-reading="ram">46</span>%</dd><i aria-hidden="true" style="--level:46%"></i></div>
+              <div><dt>{{disk}}</dt><dd><span data-reading="disk">8</span>%</dd><i aria-hidden="true" style="--level:8%"></i></div>
+            </dl></div>
+            <label class="awake" hidden><input type="checkbox" role="switch"><span>{{awake}}</span><i aria-hidden="true"></i></label>
           </div>
         </div>
         <div class="demo-caption"><span id="demo-caption"><i aria-hidden="true"></i>{{example}}</span><button type="button" class="motion-button" aria-label="{{pause}}" title="{{pause}}" data-pause="{{pause}}" data-play="{{play}}" hidden><svg aria-hidden="true" viewBox="0 0 20 20"><path class="pause-icon" d="M7 4v12m6-12v12"/><path class="play-icon" d="m7 4 8 6-8 6Z"/></svg></button></div>
@@ -39,3 +59,9 @@
     </div>
   </div>
 </section>
+<svg class="page-currents" aria-hidden="true" focusable="false">
+  <defs><pattern id="vm-current-tile" patternUnits="userSpaceOnUse" width="100%" height="670" viewBox="0 0 1440 760" preserveAspectRatio="none">
+    <path d="M-10 650C140 630 140 425 365 395S840 375 1070 200S1300 40 1450 110M-10 668C162 641 157 443 377 409S857 383 1080 212S1312 56 1450 125M-10 695C178 665 172 460 395 430S865 400 1098 228S1325 76 1450 149M-10 720C189 683 194 476 410 444S890 414 1119 242S1345 92 1450 165" fill="none" stroke="currentColor" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+  </pattern></defs>
+  <rect width="100%" height="100%" fill="url(#vm-current-tile)"/>
+</svg>

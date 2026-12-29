@@ -48,3 +48,32 @@ test('the checked radio, not the first fieldset element, drives every localized 
     assert.deepEqual(readPlan(picker),{key,label});
   }
 });
+
+test('plan transition is continuous across interruption and completes inside 600–900ms; static mode never pulses', async () => {
+  const {transitionFrom, sampleTransition, duration} = await import('../src/hero/hero.js');
+  assert.ok(duration>=600 && duration<=900);
+  const a=transitionFrom(plans.saver,plans.performance,100);
+  assert.equal(sampleTransition(a,100).lines,plans.saver.lines);
+  const mid=sampleTransition(a,100+duration/2);
+  assert.ok(mid.lines>plans.saver.lines && mid.lines<plans.performance.lines);
+  assert.ok(mid.pulse>0 && mid.pulse<1);
+  const b=transitionFrom(mid,plans.balanced,100+duration/2);
+  assert.equal(sampleTransition(b,100+duration/2).lines,mid.lines);
+  assert.deepEqual(sampleTransition(b,100+2*duration),{...plans.balanced,pulse:null});
+  const staticChange=transitionFrom(mid,plans.saver,500,true);
+  assert.deepEqual(sampleTransition(staticChange,500),{...plans.saver,pulse:null});
+});
+
+test('both pickers mirror the plan and all four clearly illustrative readings change per scene', async () => {
+  const {syncControls, samples}=await import('../src/hero/hero.js');
+  const controls=['saver','balanced','performance','saver','balanced','performance'].map(value=>({value,checked:false}));
+  for(const plan of ['saver','performance','balanced']){
+    syncControls(controls,plan);
+    assert.deepEqual(controls.filter(it=>it.checked).map(it=>it.value),[plan,plan]);
+    for(const key of ['cpu','gpu','ram','disk']){
+      const values=Object.values(samples).map(sample=>sample[key]);
+      assert.equal(new Set(values).size,3);
+      assert.ok(samples[plan][key]>=0 && samples[plan][key]<=100);
+    }
+  }
+});
