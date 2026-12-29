@@ -1,7 +1,80 @@
-<div class="wrap section-list">
-  <section id="why" data-section><h2>{{why}}</h2>{{nojs_why}}</section>
-  <section id="features" data-section><h2>{{features}}</h2>{{nojs_features}}</section>
-  <section id="privacy" data-section><h2>{{privacy}}</h2>{{nojs_privacy}}</section>
-  <section id="download" data-section><h2>{{download}}</h2><a href="{{release}}" data-release="installer">{{releaseLink}} <span aria-hidden="true">↗</span></a>{{nojs_download}}</section>
-  <section id="faq" data-section><h2>{{faq}}</h2>{{nojs_faq}}</section>
+<div class="vm-body" data-preview-note="on">
+  <svg class="vm-glyphs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="vm-plug" viewBox="0 0 24 24"><path d="M8 3v5m8-5v5M6 8h12v3a6 6 0 0 1-12 0V8Zm6 9v4"/></symbol>
+    <symbol id="vm-play" viewBox="0 0 24 24"><path d="M8 8h8c3 0 4 2 5 7 .5 3-1 4-3 2l-2-2H8l-2 2c-2 2-3.5 1-3-2 1-5 2-7 5-7Z"/><path d="M8 10v4m-2-2h4m5 0h.1m2-2h.1"/></symbol>
+    <symbol id="vm-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9Z"/></symbol>
+    <symbol id="vm-tune" viewBox="0 0 24 24"><path d="M4 7h6m4 0h6M4 17h10m4 0h2"/><circle cx="12" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+    <symbol id="vm-chart" viewBox="0 0 24 24"><path d="M3 17h4l3-10 4 12 3-8 2 3h2"/></symbol>
+    <symbol id="vm-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/></symbol>
+    <symbol id="vm-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></symbol>
+  </svg>
+
+  <section class="vm-section wrap" id="why" data-section aria-labelledby="why-title">
+    <p class="vm-kicker"><span aria-hidden="true">01 /</span> {{why}}</p>
+    <h2 id="why-title">{{whyTitle}}</h2>
+    <div class="vm-compare">
+      <article><svg class="vm-icon" aria-hidden="true"><use href="#vm-plug"/></svg><h3>{{chargerTitle}}</h3>
+        <dl><dt>{{manual}}</dt><dd>{{chargerManual}}</dd><dt>{{withVolt}}</dt><dd>{{chargerAuto}}</dd></dl></article>
+      <article><svg class="vm-icon" aria-hidden="true"><use href="#vm-play"/></svg><h3>{{gameTitle}}</h3>
+        <dl><dt>{{manual}}</dt><dd>{{gameManual}}</dd><dt>{{withVolt}}</dt><dd>{{gameAuto}}</dd></dl></article>
+      <article><svg class="vm-icon" aria-hidden="true"><use href="#vm-film"/></svg><h3>{{filmTitle}}</h3>
+        <dl><dt>{{manual}}</dt><dd>{{filmManual}}</dd><dt>{{withVolt}}</dt><dd>{{filmAuto}}</dd></dl></article>
+    </div>{{nojs_why}}
+  </section>
+
+  <section class="vm-section wrap" id="features" data-section aria-labelledby="features-title">
+    <p class="vm-kicker"><span aria-hidden="true">02 /</span> {{features}}</p>
+    <h2 id="features-title">{{featuresTitle}}</h2>
+    <div class="vm-feature-pair">
+      <div class="vm-feature-copy"><h3>{{autoTitle}}</h3><p>{{autoBody}}</p>
+        <h3>{{plansTitle}}</h3><p>{{plansBody}}</p></div>
+      <figure class="vm-shot" data-screenshot="plans">
+        <div class="vm-shot-slot" aria-hidden="true"><svg class="vm-shot-symbol"><use href="#vm-tune"/></svg></div>
+        <figcaption>{{plansScreen}}</figcaption>
+      </figure>
+    </div>
+    <div class="vm-feature-pair vm-feature-flip">
+      <figure class="vm-shot" data-screenshot="monitor">
+        <div class="vm-shot-slot" aria-hidden="true"><svg class="vm-shot-symbol"><use href="#vm-chart"/></svg></div>
+        <figcaption>{{monitorScreen}}</figcaption>
+      </figure>
+      <div class="vm-feature-copy"><h3>{{monitorTitle}}</h3><p>{{monitorBody}}</p>
+        <h3>{{batteryTitle}}</h3><p>{{batteryBody}}</p></div>
+    </div>
+    <p class="vm-preview">{{previewNote}}</p>
+    <div class="vm-utility"><div><h3>{{awakeTitle}}</h3><p>{{awakeBody}}</p></div>
+      <div><h3>{{accessTitle}}</h3><p>{{accessBody}}</p></div></div>
+    {{nojs_features}}
+  </section>
+
+  <section class="vm-section vm-split wrap" id="privacy" data-section aria-labelledby="privacy-title">
+    <div><p class="vm-kicker"><span aria-hidden="true">03 /</span> {{privacy}}</p><h2 id="privacy-title">{{privacyTitle}}</h2>
+      <a class="vm-text-link" href="{{repo}}">{{readCode}} <span aria-hidden="true">↗</span></a></div>
+    <dl class="vm-ledger"><div><dt>{{dataTitle}}</dt><dd>{{localData}} <code>%APPDATA%\VoltManager</code></dd></div>
+      <div><dt>{{networkTitle}}</dt><dd>{{networkBody}}</dd></div><div><dt>{{codeTitle}}</dt><dd>{{codeBody}}</dd></div></dl>
+    {{nojs_privacy}}
+  </section>
+
+  <section class="vm-section vm-download-band" id="download" data-section aria-labelledby="download-title">
+    <div class="wrap vm-split"><div><p class="vm-kicker"><span aria-hidden="true">04 /</span> {{download}}</p>
+      <h2 id="download-title">{{downloadTitle}}</h2><p>{{requirements}}</p>
+      <p class="vm-preview">{{previewNote}}</p></div>
+      <div class="vm-package"><svg class="vm-icon" aria-hidden="true"><use href="#vm-down"/></svg>
+        <h3>{{stable}}</h3><dl class="vm-meta" data-release-details hidden>
+          <div><dt>{{version}}</dt><dd data-release-field="tag"></dd></div><div><dt>{{published}}</dt><dd data-release-field="date"></dd></div>
+          <div><dt>{{installerSize}}</dt><dd data-release-field="installer"></dd></div><div><dt>{{portableSize}}</dt><dd data-release-field="portable"></dd></div>
+        </dl>
+        <a class="cta vm-primary" href="{{release}}" data-release="installer">{{installer}}</a>
+        <div class="vm-alt"><a href="{{release}}" data-release="portable">{{portable}}</a><a href="{{release}}" data-release="checksum">{{checksum}}</a></div>
+        <a class="vm-text-link" href="{{release}}">{{releaseLink}} <span aria-hidden="true">↗</span></a>
+      </div>{{nojs_download}}</div>
+  </section>
+  <section class="vm-section vm-split wrap" id="faq" data-section aria-labelledby="faq-title">
+    <div><p class="vm-kicker"><span aria-hidden="true">05 /</span> FAQ</p><h2 id="faq-title">{{faq}}</h2></div>
+    <div class="vm-faq"><details><summary>{{adminQ}}</summary><p>{{adminA}}</p></details>
+      <details><summary>{{updatesQ}}</summary><p>{{updatesA}}</p></details>
+      <details><summary>{{uninstallQ}}</summary><p>{{uninstallA}} <code>%APPDATA%\VoltManager</code></p></details>
+      <details><summary>{{portableQ}}</summary><p>{{portableA}}</p></details>
+    </div>{{nojs_faq}}
+  </section>
 </div>
