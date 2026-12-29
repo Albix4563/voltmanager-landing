@@ -31,6 +31,7 @@ summary:hover,.theme select:hover,.popover a:hover {background:var(--elevated)}
 .popover a[aria-current] {color:var(--secondary);font-weight:650}
 .cta {display:inline-flex;justify-content:center;gap:.55rem;padding:.76rem 1rem;border-radius:5px;background:var(--primary);color:white;text-decoration:none;min-height:2.55rem}
 .cta:hover {background:var(--hover);text-decoration:none}
+.action-glyph {width:1.05rem;height:1.05rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav-download {padding:.55rem .8rem}
 .foot {justify-content:space-between;flex-wrap:wrap;gap:1rem;min-height:6rem;padding-block:1.5rem}
 .foot nav {gap:1.2rem;flex-wrap:wrap;font-size:.875rem;color:var(--muted)}

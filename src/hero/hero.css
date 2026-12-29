@@ -43,7 +43,7 @@
 .demo-chrome {display:flex;align-items:center;justify-content:space-between;gap:.4rem;padding:.58rem .9rem;background:var(--elevated);border-bottom:1px solid var(--border);font-size:.76rem;line-height:1.25;font-weight:630}
 .demo-chrome>span {display:flex;align-items:center;gap:.44rem}
 .demo-chrome img {width:1.35rem;height:1.35rem}
-.demo-chrome i {font-size:.74rem;letter-spacing:.09em;color:var(--muted);font-style:normal;white-space:nowrap}
+.window-controls {width:3.6rem;height:.94rem;flex:none;fill:none;stroke:var(--muted);stroke-width:1.2;stroke-linecap:round}
 .demo-body {padding:clamp(.95rem,1.6vw,1.4rem)}
 .demo-eyebrow {display:flex;justify-content:space-between;align-items:center;gap:.5rem;text-transform:uppercase;color:var(--muted)}
 .demo-badge {font-size:.64rem;letter-spacing:.065em;color:var(--secondary);border:1px solid var(--border);padding:.1rem .42rem;border-radius:4px}

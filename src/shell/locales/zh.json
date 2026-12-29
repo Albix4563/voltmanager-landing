@@ -16,5 +16,7 @@
   "white": "白色",
   "footer": "资源",
   "license": "MIT 许可证",
-  "issues": "报告问题"
+  "issues": "报告问题",
+  "description": "使用 VoltManager 管理 Windows 电源计划：为电池和外接电源选择不同的计划，为应用设置专属配置，并下载稳定版。",
+  "socialAlt": "午夜蓝背景上的 VoltManager 标志，周围环绕着能量线条。"
 }

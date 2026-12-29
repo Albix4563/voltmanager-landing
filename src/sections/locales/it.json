@@ -18,12 +18,12 @@
   "autoBody": "Le regole CPU cambiano piano in base al carico del processore, con una pausa tra i cambi. I profili per app ripristinano il piano precedente alla chiusura. Sono disponibili anche la modalità gaming e il rilevamento delle app pesanti.",
   "plansTitle": "Piani e parametri",
   "plansBody": "Usa Risparmio, Bilanciato o Prestazioni. Per regolare un piano nel dettaglio puoi intervenire su CPU minima e massima, boost e PCI Express.",
-  "plansScreen": "Piani e parametri di alimentazione",
+  "plansScreen": "Piani energetici · Nuova interfaccia, dati di esempio",
   "monitorTitle": "Letture di sistema",
   "monitorBody": "Controlla CPU, GPU, RAM, disco e processi. Le letture disponibili dipendono dai dati esposti dai driver.",
   "batteryTitle": "Batteria e cronologia",
   "batteryBody": "Sul portatile puoi consultare la cronologia della batteria ed esportarla in CSV. La cronologia della sessione conserva gli ultimi 500 cambi di piano.",
-  "monitorScreen": "Monitoraggio e batteria",
+  "monitorScreen": "Monitoraggio hardware · Nuova interfaccia, dati di esempio",
   "awakeTitle": "Decidi quando fermarti",
   "awakeBody": "Mantieni attivo il PC oppure programma spegnimento o sospensione dopo un intervallo. Il riavvio è disponibile solo nella programmazione giornaliera.",
   "accessTitle": "Un cambio al volo",
@@ -58,5 +58,7 @@
   "uninstallQ": "Come si disinstalla e cosa resta sul PC?",
   "uninstallA": "In Windows, apri App installate, scegli VoltManager e seleziona Disinstalla. I piani aggiuntivi restano in Windows. Impostazioni e cronologia della batteria si eliminano solo se spunti la relativa opzione; altrimenti restano in",
   "portableQ": "Quale file scelgo per la versione portatile?",
-  "portableA": "Scegli lo ZIP portatile per Windows x64, non l’installer .exe. Entrambi si trovano nella pagina della stessa versione stabile."
+  "portableA": "Scegli lo ZIP portatile per Windows x64, non l’installer .exe. Entrambi si trovano nella pagina della stessa versione stabile.",
+  "plansAlt": "Nuova interfaccia di VoltManager in italiano, con dati di esempio: nella schermata Piani energetici è selezionato Bilanciato; sotto appare la cronologia dei cambi di piano.",
+  "monitorAlt": "Nuova interfaccia di VoltManager in italiano, con dati di esempio: la scheda Hardware mostra gli indicatori di CPU, GPU, memoria e disco."
 }

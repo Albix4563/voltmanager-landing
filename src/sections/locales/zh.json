@@ -18,12 +18,12 @@
   "autoBody": "CPU 规则会根据处理器负载切换电源计划，两次切换之间会留出间隔。应用关闭后，其专属配置会恢复原来的计划。还支持游戏模式和高负载应用检测。",
   "plansTitle": "计划与参数",
   "plansBody": "可选节能、平衡或高性能计划，也能细调 CPU 最低和最高状态、加速模式及 PCI Express 参数。",
-  "plansScreen": "电源计划与参数",
+  "plansScreen": "电源计划 · 新版界面，示例数据",
   "monitorTitle": "系统监测",
   "monitorBody": "查看 CPU、GPU、内存、磁盘和进程信息。能看到哪些数据取决于驱动程序。",
   "batteryTitle": "电池与历史记录",
   "batteryBody": "在笔记本上可以查看电池历史记录并导出 CSV。当前会话最多保留最近 500 次计划切换记录。",
-  "monitorScreen": "系统监测与电池",
+  "monitorScreen": "硬件监测 · 新版界面，示例数据",
   "awakeTitle": "自己决定何时休眠",
   "awakeBody": "可以让电脑保持唤醒，也可以设置一段时间后关机或睡眠。重启只支持按日计划。",
   "accessTitle": "快速切换",
@@ -58,5 +58,7 @@
   "uninstallQ": "如何卸载 VoltManager？卸载后电脑上还会保留什么？",
   "uninstallA": "在 Windows 的“已安装的应用”中选择 VoltManager，再选择“卸载”。额外的电源计划会保留在 Windows 中。除非勾选删除选项，否则设置和电池历史记录会保存在以下目录：",
   "portableQ": "便携版应该下载哪个文件？",
-  "portableA": "请选择适用于 Windows x64 的便携版 ZIP，而不是 .exe 安装程序。这两个文件位于同一稳定版发布页。"
+  "portableA": "请选择适用于 Windows x64 的便携版 ZIP，而不是 .exe 安装程序。这两个文件位于同一稳定版发布页。",
+  "plansAlt": "VoltManager 新版意大利语界面，使用示例数据：电源计划页选中了“平衡”，下方列出计划切换记录。",
+  "monitorAlt": "VoltManager 新版意大利语界面，使用示例数据：“硬件”选项卡显示 CPU、GPU、内存和磁盘指示器。"
 }
