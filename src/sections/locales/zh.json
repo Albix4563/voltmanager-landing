@@ -58,5 +58,7 @@
   "uninstallQ": "如何卸载 VoltManager？卸载后电脑上还会保留什么？",
   "uninstallA": "在 Windows 的“已安装的应用”中选择 VoltManager，再选择“卸载”。额外的电源计划会保留在 Windows 中。除非勾选删除选项，否则设置和电池历史记录会保存在以下目录：",
   "portableQ": "便携版应该下载哪个文件？",
-  "portableA": "请选择适用于 Windows x64 的便携版 ZIP，而不是 .exe 安装程序。这两个文件位于同一稳定版发布页。"
+  "portableA": "请选择适用于 Windows x64 的便携版 ZIP，而不是 .exe 安装程序。这两个文件位于同一稳定版发布页。",
+  "plansAlt": "VoltManager 新版意大利语界面，使用示例数据：电源计划页选中了“平衡”，下方列出计划切换记录。",
+  "monitorAlt": "VoltManager 新版意大利语界面，使用示例数据：“硬件”选项卡显示 CPU、GPU、内存和磁盘指示器。"
 }

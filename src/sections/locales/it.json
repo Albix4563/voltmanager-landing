@@ -58,5 +58,7 @@
   "uninstallQ": "Come si disinstalla e cosa resta sul PC?",
   "uninstallA": "In Windows, apri App installate, scegli VoltManager e seleziona Disinstalla. I piani aggiuntivi restano in Windows. Impostazioni e cronologia della batteria si eliminano solo se spunti la relativa opzione; altrimenti restano in",
   "portableQ": "Quale file scelgo per la versione portatile?",
-  "portableA": "Scegli lo ZIP portatile per Windows x64, non l’installer .exe. Entrambi si trovano nella pagina della stessa versione stabile."
+  "portableA": "Scegli lo ZIP portatile per Windows x64, non l’installer .exe. Entrambi si trovano nella pagina della stessa versione stabile.",
+  "plansAlt": "Nuova interfaccia di VoltManager in italiano, con dati di esempio: nella schermata Piani energetici è selezionato Bilanciato; sotto appare la cronologia dei cambi di piano.",
+  "monitorAlt": "Nuova interfaccia di VoltManager in italiano, con dati di esempio: la scheda Hardware mostra gli indicatori di CPU, GPU, memoria e disco."
 }

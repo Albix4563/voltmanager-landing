@@ -58,5 +58,7 @@
   "uninstallQ": "¿Cómo desinstalo VoltManager y qué queda en mi PC?",
   "uninstallA": "En Windows, abre Aplicaciones instaladas, selecciona VoltManager y elige Desinstalar. Los planes adicionales permanecen en Windows. A menos que marques la opción para borrarlos, los ajustes y el historial de la batería se conservan en",
   "portableQ": "¿Qué archivo corresponde a la versión portátil?",
-  "portableA": "Elige el ZIP portátil para Windows x64, no el instalador .exe. Ambos están en la página de la misma versión estable."
+  "portableA": "Elige el ZIP portátil para Windows x64, no el instalador .exe. Ambos están en la página de la misma versión estable.",
+  "plansAlt": "Nueva interfaz de VoltManager en italiano, con datos de ejemplo: en la pantalla de planes de energía está seleccionado Equilibrado; debajo se ve el historial de cambios.",
+  "monitorAlt": "Nueva interfaz de VoltManager en italiano, con datos de ejemplo: la pestaña Hardware muestra indicadores de CPU, GPU, memoria y disco."
 }

@@ -45,3 +45,36 @@ test('action glyphs use vectors rather than font-dependent characters',async()=>
     assert.match(page,/<svg[^>]*aria-hidden="true"[^>]*class="window-controls"|<svg[^>]*class="window-controls"[^>]*aria-hidden="true"/);
   }
 });
+test('each real capture has a local optimized 16:9 image, exact dimensions and meaningful alt in all four languages',async()=>{
+  const {webpSize}=await import('../scripts/screenshots.mjs');
+  const phrases={it:[/nuova interfaccia/i,/in italiano/i,/esempio/i],en:[/new .*interface/i,/in Italian/i,/sample data/i],es:[/nueva interfaz/i,/en italiano/i,/ejemplo/i],'zh-Hans':[/新版/,/意大利语/,/示例数据/]};
+  for(const slot of ['plans','monitor']){
+    const bytes=await read('assets/sections/'+slot+'.webp',null);
+    assert.deepEqual(webpSize(bytes),{width:1280,height:720});
+    assert.ok(bytes.length<250000);
+    const translations=new Set();
+    for(const [language,path] of Object.entries(languages)){
+      const page=await read(path+'index.html');
+      const figure=page.match(new RegExp('<figure[^>]*data-screenshot="'+slot+'"[^>]*>([\\s\\S]*?)</figure>'))[1];
+      assert.ok(figure.includes((language==='it'?'./':'../')+'assets/sections/'+slot+'.webp'));
+      assert.ok(figure.includes('width="1280" height="720"'));
+      assert.ok(figure.includes('loading="lazy"'));assert.ok(figure.includes('decoding="async"'));
+      const alt=figure.match(/\balt="([^"]+)"/)[1];
+      for(const token of phrases[language])assert.match(alt,token);
+      translations.add(alt);
+      assert.ok(figure.includes('<figcaption>'));
+    }
+    assert.equal(translations.size,4);
+  }
+  assert.equal(webpSize(Buffer.from('not an image')),null);
+});
+test('Pages accepts manual dispatch only and separates unprivileged build from deploy',async()=>{
+  const workflow=await readFile(new URL('../.github/workflows/pages-manual.yml',import.meta.url),'utf8');
+  assert.match(workflow,/^on:\n  workflow_dispatch:\npermissions: \{\}$/m);
+  assert.match(workflow,/if: github\.ref == 'refs\/heads\/main'/);
+  const [buildJob,deployJob]=workflow.split(/\n  deploy:\n/);
+  assert.match(buildJob,/permissions:\n      contents: read/);
+  assert.doesNotMatch(buildJob,/pages: write|id-token: write/);
+  assert.match(deployJob,/permissions:\n      pages: write\n      id-token: write/);
+  assert.doesNotMatch(deployJob,/contents:|actions\/checkout/);
+});

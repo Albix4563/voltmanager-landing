@@ -21,11 +21,11 @@ test('a single switch controls both preview notes; the screenshot slots reserve 
   assert.match(template,/<div class="vm-body" data-preview-note="on">/);
   assert.equal((template.match(/class="vm-preview">{{previewNote}}/g)||[]).length,2);
   assert.match(style,/\.vm-body:not\(\[data-preview-note="on"\]\) \.vm-preview\s*\{display:none\}/);
-  const slots=[...template.matchAll(/<figure[^>]*data-screenshot="([^"]+)"/g)].map(m=>m[1]);
+  const slots=[...template.matchAll(/{{(plans|monitor)Capture}}/g)].map(m=>m[1]);
   assert.deepEqual(slots,['plans','monitor']);assert.match(style,/\.vm-shot-slot\s*\{[^}]*aspect-ratio:16\/9/);
 });
 test('localized sections fill every editorial field in all four languages without duplicated fallback copy',async()=>{
-  const keys=[...new Set([...template.matchAll(/{{(\w+)}}/g)].map(m=>m[1]))].filter(k=>!k.startsWith('nojs_')&&!['release','repo'].includes(k)).sort();
+  const keys=[...new Set([...template.matchAll(/{{(\w+)}}/g)].map(m=>m[1]))].filter(k=>!k.startsWith('nojs_')&&!['release','repo','plansCapture','monitorCapture'].includes(k)).concat(['plansAlt','monitorAlt','plansScreen','monitorScreen']).sort();
   const languagesByKey={};
   for(const lang of languages){
     const labels=JSON.parse(await read('src/sections/locales/'+lang+'.json'));

@@ -60,3 +60,11 @@ quindi Actions → «Pubblica su GitHub Pages (manuale)» → Run workflow → b
 Il workflow verifica i test e pubblica soltanto `dist/`; un altro branch viene ignorato.
 L'indirizzo previsto è `https://albix4563.github.io/voltmanager-landing/`.
 Per ritirare il sito disattivare Pages: questo non modifica l'app VoltManager.
+
+## Schermate e immagini
+Le catture della vera interfaccia Dev (commit app `1802dc8`) fornite da Claude sono `assets/sections/plans.webp` e
+`monitor.webp`, 1280×720, senza dati personali. Sono state acquisite in Edge su Windows, con host simulato, dati di esempio e interfaccia in italiano; non sono catture dell’app nativa su un sistema reale. Il primo scatto mostra il tema Midnight Blue, il secondo White. Non sono stati ridisegnati né marchio né indicatori. La build richiede entrambi i file e ne verifica le dimensioni. Le didascalie e le descrizioni accessibili
+sono nelle quattro traduzioni di sections (chiavi `plansScreen`, `plansAlt`,
+`monitorScreen`, `monitorAlt`). L'icona e le linee della card social sono grafica
+locale originale; sorgente `docs/social-card.svg`, anteprima PNG 1200×630 in
+`assets/social/voltmanager.png` (Inter incluso, OFL). Nessuna immagine esterna.

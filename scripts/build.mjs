@@ -2,6 +2,7 @@ import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+import { captures, captureSize, verifyScreenshots } from './screenshots.mjs';
 import { folder, languageTag as tag, metadata, sitemap } from './metadata.mjs';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
@@ -35,6 +36,8 @@ export async function build(out = join(project,'dist')) {
   const langs = facts.languages;
   const dictionaries = Object.fromEntries(await Promise.all(parts.map(async p => [p,await loadLocales(p, langs)])));
   const [shell, hero, sections] = await Promise.all(['src/shell/page.html','src/hero/partial.html','src/sections/partial.html'].map(src));
+  const screenshotTemplate=await src('src/sections/screenshot.html');
+  await verifyScreenshots(join(project,'assets'));
   const assets = join(out,'assets');
   await mkdir(assets,{recursive:true});
   await cp(join(project,'assets'),assets,{recursive:true});
@@ -57,9 +60,12 @@ export async function build(out = join(project,'dist')) {
     const languages = languageLinks();
     const localSwitches = Object.fromEntries(['overview','why','features','privacy','download','faq'].map(id =>
       ['nojs_'+id,'<noscript><details class="section-languages"><summary>'+escape(dictionaries.shell[code].language)+'</summary>'+languageLinks(id)+'</details></noscript>']));
+    const sectionCopy=safeValues(dictionaries.sections[code]);
+    const figures=Object.fromEntries(captures.map(slot=>[slot+'Capture',
+      render(screenshotTemplate,{...captureSize,slot,root,alt:sectionCopy[slot+'Alt'],caption:sectionCopy[slot+'Screen']})]));
     const html = render(shell,{...safeValues(dictionaries.shell[code]), ...common, ...metadata(code,langs,dictionaries.shell[code],facts), languages, tag:tag(code),languageCode:code.toUpperCase(),
       hero:render(hero,{...safeValues(dictionaries.hero[code]),...common,...localSwitches}),
-      sections:render(sections,{...safeValues(dictionaries.sections[code]),...common,...localSwitches})});
+      sections:render(sections,{...sectionCopy,...figures,...common,...localSwitches})});
     const dir = join(out,folder(code));
     await mkdir(dir,{recursive:true});
     await writeFile(join(dir,'index.html'),html);
