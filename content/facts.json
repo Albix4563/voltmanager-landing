@@ -39,8 +39,18 @@
     "Nessuna telemetria trovata nel codice dell'app",
     "Nessun account richiesto",
     "Impostazioni e dati salvati sul PC in %APPDATA%\\VoltManager",
-    "La rete serve per controllare e scaricare gli aggiornamenti da GitHub; il controllo automatico è attivo di default"
+    "La rete serve per controllare e scaricare gli aggiornamenti da GitHub; il controllo automatico è attivo di default",
+    "L'installazione automatica e silenziosa degli aggiornamenti è attiva di default e si può disattivare"
   ],
+  "uninstall": {
+    "source": "Lettura del codice di v1.0.502 e Dev; nessuna disinstallazione reale eseguita",
+    "entry": "App installate di Windows, voce VoltManager",
+    "removed": ["File del programma", "Collegamenti", "Avvio automatico", "Voce in App installate", "Cache e log"],
+    "keptByDefault": "Impostazioni e cronologia della batteria, in %APPDATA%\\VoltManager",
+    "optionalPurge": "Elimina anche impostazioni e cronologia (disattivata di default)",
+    "powerPlans": "Se è attivo un piano creato dall'app, viene riattivato Bilanciato; i piani aggiuntivi restano in Windows e si rimuovono dal Pannello di controllo",
+    "restart": "Alcuni file possono essere rimossi al riavvio successivo"
+  },
   "forbiddenClaims": [
     "Installer o file firmati digitalmente: il processo di build non contiene alcuna firma",
     "Percentuali di risparmio, autonomia o prestazioni: non esistono misure",
