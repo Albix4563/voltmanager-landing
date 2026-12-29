@@ -1,0 +1,7 @@
+.hero {border-bottom:1px solid var(--border);background:var(--surface)}
+.hero-inner {padding-block:clamp(3.2rem,7vw,7.4rem)}
+.eyebrow {color:var(--secondary);font-size:.77rem;letter-spacing:.08em;font-weight:650;text-transform:uppercase;display:flex;align-items:center;gap:.55rem}
+.indicator {display:block;width:1.75rem;height:2px;background:currentColor}
+.hero h1 {max-width:16ch;margin:.34em 0;font-weight:650;line-height:1.03;font-size:clamp(2.6rem,6.6vw,5.75rem);letter-spacing:-.055em;text-wrap:balance}
+:lang(zh) .hero h1 {letter-spacing:normal;line-height:1.18}
+.lead {max-width:56ch;margin:0 0 1.65rem;line-height:1.6;color:var(--muted);font-size:clamp(1rem,1.8vw,1.15rem)}

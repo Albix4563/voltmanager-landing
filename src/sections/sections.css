@@ -1,0 +1,5 @@
+.section-list {counter-reset:section}
+.section-list section {display:flex;align-items:baseline;flex-wrap:wrap;column-gap:1rem;row-gap:.5rem;padding-block:clamp(1.6rem,4vw,3rem);border-bottom:1px solid var(--border);counter-increment:section}
+.section-list section::before {content:counter(section,decimal-leading-zero) ' /' / '';font:600 .76rem ui-monospace,monospace;color:var(--secondary)}
+.section-list h2 {margin:0;font-size:clamp(1.35rem,3vw,2rem);line-height:1.22;letter-spacing:-.035em;font-weight:600}
+.section-list a {font-size:.92rem;color:var(--secondary);padding-block:.3rem}
