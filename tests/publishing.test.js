@@ -62,14 +62,18 @@ test('each real capture has a local optimized 16:9 image, exact dimensions and m
       const alt=figure.match(/\balt="([^"]+)"/)[1];
       for(const token of phrases[language])assert.match(alt,token);
       translations.add(alt);
-      assert.ok(figure.includes('<figcaption>'));
+      const caption=figure.match(/<figcaption>([^<]+)<\/figcaption>/)[1];
+      assert.match(caption,language==='en'?/new interface/i:phrases[language][0]);
+      assert.match(caption,phrases[language][2]);
+      if(slot==='monitor')assert.match(caption,/hardware|硬件/i);
     }
     assert.equal(translations.size,4);
   }
   assert.equal(webpSize(Buffer.from('not an image')),null);
 });
-test('Pages accepts manual dispatch only and separates unprivileged build from deploy',async()=>{
-  const workflow=await readFile(new URL('../.github/workflows/pages-manual.yml',import.meta.url),'utf8');
+const readPagesWorkflow=()=>readFile(new URL('../.github/workflows/pages-manual.yml',import.meta.url),'utf8');
+function assertManualPagesWorkflow(source){
+  const workflow=source.replace(/\r\n/g,'\n');
   assert.match(workflow,/^on:\n  workflow_dispatch:\npermissions: \{\}$/m);
   assert.match(workflow,/if: github\.ref == 'refs\/heads\/main'/);
   const [buildJob,deployJob]=workflow.split(/\n  deploy:\n/);
@@ -77,4 +81,14 @@ test('Pages accepts manual dispatch only and separates unprivileged build from d
   assert.doesNotMatch(buildJob,/pages: write|id-token: write/);
   assert.match(deployJob,/permissions:\n      pages: write\n      id-token: write/);
   assert.doesNotMatch(deployJob,/contents:|actions\/checkout/);
+}
+test('Pages accepts manual dispatch only and separates unprivileged build from deploy',async()=>{
+  assertManualPagesWorkflow(await readPagesWorkflow());
+});
+test('Pages applies identical safeguards to CRLF checkouts and rejects an extra push trigger',async()=>{
+  const crlf=(await readPagesWorkflow()).replace(/\r?\n/g,'\r\n');
+  assertManualPagesWorkflow(crlf);
+  const unsafe=crlf.replace('  workflow_dispatch:\r\n','  workflow_dispatch:\r\n  push:\r\n');
+  assert.notEqual(unsafe,crlf);
+  assert.throws(()=>assertManualPagesWorkflow(unsafe),{code:'ERR_ASSERTION'});
 });
