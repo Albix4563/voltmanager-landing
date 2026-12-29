@@ -5,7 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>try{var v=localStorage.getItem('voltmanager.theme');if(['blue','black','white'].includes(v))document.documentElement.dataset.theme=v}catch{} </script>
   <title>VoltManager · {{pageTitle}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{canonical}}">
   {{alternates}}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VoltManager">
+  <meta property="og:title" content="VoltManager · {{pageTitle}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:locale" content="{{ogLocale}}">
+  <meta property="og:image" content="{{socialImage}}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{socialAlt}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{{jsonld}}</script>
   <link rel="icon" href="{{root}}assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{{root}}assets/tokens.css">
   <link rel="stylesheet" href="{{root}}assets/shell.css">
@@ -24,7 +39,7 @@
         <details class="menu"><summary>{{menu}}</summary><div class="popover"><a href="#overview">{{overview}}</a><a href="#why">{{why}}</a><a href="#features">{{features}}</a><a href="#privacy">{{privacy}}</a><a href="#download">{{download}}</a><a href="#faq">{{faq}}</a></div></details>
         <details class="menu languages"><summary aria-label="{{languageCode}} · {{language}}">{{languageCode}}</summary><div class="popover">{{languages}}</div></details>
         <label class="theme" hidden><span class="sr">{{theme}}</span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor"/></svg><select id="theme"><option value="blue">{{blue}}</option><option value="black">{{black}}</option><option value="white">{{white}}</option></select></label>
-        <a class="cta nav-download" href="{{release}}" data-release="installer"><span aria-hidden="true">↓</span><span class="btn-label">{{download}}</span></a>
+        <a class="cta nav-download" href="{{release}}" data-release="installer"><svg class="action-glyph" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg><span class="btn-label">{{download}}</span></a>
       </nav>
     </div>
   </header>

@@ -122,7 +122,7 @@ function currents(ctx,w,h,field,p,time,pointer,colors){
   for(const [x,y] of field.terminals){
     const radius=7+22*p.light;
     const glow=ctx.createRadialGradient(x,y,0,x,y,radius);
-    glow.addColorStop(0,colors.core);glow.addColorStop(.14,colors.bright);glow.addColorStop(1,'transparent');
+    glow.addColorStop(0,colors.core);glow.addColorStop(.14,colors.bright);glow.addColorStop(1,colors.fade);
     ctx.fillStyle=glow;ctx.globalAlpha=p.light*.62;ctx.fillRect(x-radius,y-radius,2*radius,2*radius);
     ctx.globalAlpha=1;ctx.beginPath();ctx.arc(x,y,1.6+p.light*1.2,0,Math.PI*2);ctx.fillStyle=colors.core;ctx.fill();
   }
@@ -146,8 +146,8 @@ function mount(hero){
   let transition=transitionFrom(plans.balanced,plans.balanced,0,true);
   const target={x:0,y:0},pointer={x:0,y:0};
   function palette(){
-    const css=getComputedStyle(root);
-    colors={wire:css.getPropertyValue('--primary').trim(),bright:css.getPropertyValue('--secondary').trim(),
+    const css=getComputedStyle(root),bright=css.getPropertyValue('--secondary').trim();
+    colors={wire:css.getPropertyValue('--primary').trim(),bright,fade:bright+'00',
       core:root.dataset.theme==='white'?'#153DAC':'#CFEFFF'};
   }
   function measure(){

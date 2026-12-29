@@ -1,0 +1,47 @@
+import test, { after, before } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { build } from '../scripts/build.mjs';
+
+const origin='https://albix4563.github.io/voltmanager-landing/';
+const languages={it:'',en:'en/',es:'es/', 'zh-Hans':'zh/'};
+let out;
+before(async()=>{out=await mkdtemp(join(tmpdir(),'volt-publish-'));await build(out)});
+after(()=>out&&rm(out,{recursive:true,force:true}));
+const read=(path,encoding='utf8')=>readFile(join(out,path),encoding);
+test('each locale explicitly identifies its canonical page, all alternates, social card and verified app',async()=>{
+  const descriptions=new Set();
+  for(const [language,path] of Object.entries(languages)){
+    const page=await read(path+'index.html');
+    assert.ok(page.includes('<link rel="canonical" href="'+origin+path+'">'),language);
+    for(const [tag,target] of Object.entries({...languages,'x-default':''}))
+      assert.ok(page.includes('<link rel="alternate" hreflang="'+tag+'" href="'+origin+target+'">'),tag);
+    const description=page.match(/<meta name="description" content="([^"]+)">/)[1];
+    descriptions.add(description);assert.ok(description.length>=25);
+    for(const name of ['title','description','site_name','locale','type','image:alt'])
+      assert.match(page,new RegExp('<meta property="og:'+name+'" content="[^"]+">'));
+    assert.ok(page.includes('property="og:url" content="'+origin+path+'"'));
+    assert.ok(page.includes('property="og:image" content="'+origin+'assets/social/voltmanager.png"'));
+    const schema=JSON.parse(page.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+    assert.equal(schema['@type'],'SoftwareApplication');assert.equal(schema.name,'VoltManager');
+    assert.equal(schema.inLanguage,language);assert.equal(schema.url,origin+path);
+    assert.ok(!('aggregateRating' in schema));assert.ok(!('review' in schema));
+  }
+  assert.equal(descriptions.size,4);
+});
+test('sitemap contains exactly four canonical addresses; PNG is truly 1200 by 630',async()=>{
+  const sitemap=await read('sitemap.xml');
+  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]),Object.values(languages).map(p=>origin+p));
+  const png=await read('assets/social/voltmanager.png',null);
+  assert.deepEqual([...png.subarray(0,8)],[137,80,78,71,13,10,26,10]);
+  assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);
+});
+test('action glyphs use vectors rather than font-dependent characters',async()=>{
+  for(const path of Object.values(languages)){
+    const page=await read(path+'index.html');
+    assert.doesNotMatch(page,/[↗↓─□×]/);
+    assert.match(page,/<svg[^>]*aria-hidden="true"[^>]*class="window-controls"|<svg[^>]*class="window-controls"[^>]*aria-hidden="true"/);
+  }
+});

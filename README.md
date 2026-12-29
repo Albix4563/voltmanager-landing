@@ -42,3 +42,21 @@ Inter (Latin variable, Fontsource `@fontsource-variable/inter@5.2.8`): il file
 di sistema. Il marchio in `assets/mark.svg` ridisegna la spina e il monitor del logo
 originale dell'app (`Dev:src/VoltManager/wwwroot/images/project_logo.png`).
 Gli altri segni sono SVG/CSS locali, senza librerie o font di icone.
+
+## Contenuti e anteprima social
+Aggiorna i fatti verificati in `content/facts.json` solo dopo concordato riscontro.
+I testi sono nei tre gruppi `src/{shell,hero,sections}/locales/{it,en,es,zh}.json`:
+modifica tutte e quattro le lingue mantenendo le stesse chiavi e rilancia `npm test && npm run build`.
+La descrizione e il testo alternativo social sono nel gruppo shell; il generatore crea
+titoli, Open Graph, URL canonici, alternative linguistiche, SoftwareApplication e sitemap
+senza contattare servizi esterni. Per nascondere **entrambe** le note sulla nuova grafica
+cambia `data-preview-note="on"` in `"off"` una sola volta in `src/sections/partial.html`.
+
+## Pubblicazione: solo su decisione dell'utente
+Un commit o una PR non pubblicano il sito. Il workflow `pages-manual.yml` resta inattivo
+finché l'utente non approva la versione locale. **Solo allora**, e a cura dell'utente:
+impostare la visibilità concordata, abilitare Settings → Pages → Source: GitHub Actions,
+quindi Actions → «Pubblica su GitHub Pages (manuale)» → Run workflow → branch `main`.
+Il workflow verifica i test e pubblica soltanto `dist/`; un altro branch viene ignorato.
+L'indirizzo previsto è `https://albix4563.github.io/voltmanager-landing/`.
+Per ritirare il sito disattivare Pages: questo non modifica l'app VoltManager.

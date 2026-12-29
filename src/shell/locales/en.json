@@ -16,5 +16,7 @@
   "white": "White",
   "footer": "Resources",
   "license": "MIT license",
-  "issues": "Report an issue"
+  "issues": "Report an issue",
+  "description": "Manage Windows power plans with VoltManager. Switch between AC and battery power, set per-app profiles and download the stable release.",
+  "socialAlt": "The VoltManager logo on a midnight-blue field crossed by energy lines."
 }

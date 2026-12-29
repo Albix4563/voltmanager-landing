@@ -16,5 +16,7 @@
   "white": "Bianco",
   "footer": "Risorse",
   "license": "Licenza MIT",
-  "issues": "Segnala un problema"
+  "issues": "Segnala un problema",
+  "description": "Gestisci i piani energetici di Windows con VoltManager: passa da rete a batteria, imposta profili per app e scarica la versione stabile.",
+  "socialAlt": "Il marchio VoltManager su uno sfondo blu notte percorso da linee di energia."
 }

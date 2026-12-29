@@ -16,5 +16,7 @@
   "white": "Blanco",
   "footer": "Recursos",
   "license": "Licencia MIT",
-  "issues": "Notificar un problema"
+  "issues": "Notificar un problema",
+  "description": "Gestiona los planes de energía de Windows con VoltManager: alterna entre corriente y batería, configura perfiles por aplicación y descarga la versión estable.",
+  "socialAlt": "El logotipo de VoltManager sobre un fondo azul noche con líneas de energía."
 }

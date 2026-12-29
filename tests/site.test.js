@@ -38,6 +38,9 @@ test('all local links, fragment IDs, resource paths and font licenses resolve un
       const [, tag, value] = m;
       const url = new URL(value, new URL(files[lang], base));
       if (url.origin !== base.origin) {
+        if(tag==='link' && /rel="(?:alternate|canonical)"/.test(m[0])) {
+          assert.equal(url.origin,'https://albix4563.github.io');assert.ok(url.pathname.startsWith(base.pathname));continue;
+        }
         assert.equal(tag, 'a'); assert.equal(url.origin,'https://github.com'); assert.match(url.pathname,/^\/Albix4563\/VoltManager(?:\/|$)/); continue;
       }
       assert.ok(!value.startsWith('/') && url.pathname.startsWith(base.pathname), value);
