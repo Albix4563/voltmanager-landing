@@ -105,3 +105,17 @@ test('loopback preview serves the root and project mount with correct types and 
     assert.equal((await fetch(origin+'/',{method:'POST'})).status,405);
   } finally {await new Promise(resolve=>server.close(resolve));}
 });
+
+test('every page shows the untouched original app logo and its favicon',async()=>{
+  const {createHash}=await import('node:crypto');
+  const {readFile:readSource}=await import('node:fs/promises');
+  const logo=await readSource(new URL('../assets/logo.png',import.meta.url));
+  assert.equal(createHash('sha256').update(logo).digest('hex'),'d56bdd214ceb078cc4827194dfef107338b74370daf419f244e1a2665f259e8d');
+  for(const file of ['../src/shell/page.html','../src/hero/partial.html']){
+    const source=await readSource(new URL(file,import.meta.url),'utf8');
+    assert.match(source,/class="app-logo" src="\{\{root\}\}assets\/logo\.png"/);
+    assert.doesNotMatch(source,/mark\.svg/);
+  }
+  const favicon=await readSource(new URL('../assets/favicon.png',import.meta.url));
+  assert.deepEqual([favicon.readUInt32BE(16),favicon.readUInt32BE(20)],[64,64]);
+});

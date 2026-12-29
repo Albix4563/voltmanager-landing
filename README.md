@@ -39,8 +39,9 @@ I JS dei blocchi sono moduli nativi caricati separatamente.
 ### Risorse
 Inter (Latin variable, Fontsource `@fontsource-variable/inter@5.2.8`): il file
 è incluso in `assets/fonts/` insieme alla licenza OFL 1.1. In cinese si usano font
-di sistema. Il marchio in `assets/mark.svg` ridisegna la spina e il monitor del logo
-originale dell'app (`Dev:src/VoltManager/wwwroot/images/project_logo.png`).
+di sistema. Il logo in `assets/logo.png` è quello originale dell'app, senza ritocchi: l'immagine 256×256
+contenuta in `VoltManager:src/VoltManager/Assets/voltmanager.ico`. Il riquadro chiaro è CSS
+e serve a renderlo leggibile sui temi scuri; `assets/favicon.png` è la stessa composizione.
 Gli altri segni sono SVG/CSS locali, senza librerie o font di icone.
 
 ## Contenuti e anteprima social

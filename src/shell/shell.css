@@ -15,6 +15,8 @@ a:hover {text-decoration:underline}
 .masthead {position:sticky;top:0;z-index:3;background:var(--background);border-bottom:1px solid var(--border)}
 .bar,.toolnav,.foot,.foot nav,.brand,.cta,.theme {display:flex;align-items:center}
 .bar {min-height:4rem;justify-content:space-between;gap:.5rem}
+/* The original navy monitor needs a light tile to stay visible on dark themes. */
+.app-logo {flex:none;background:#f2f5fa;border-radius:22%}
 .brand {gap:.55rem;text-decoration:none;font-weight:680;letter-spacing:-.035em;font-size:1.14rem}
 .toolnav {gap:.35rem}
 .menu,.theme {position:relative}
