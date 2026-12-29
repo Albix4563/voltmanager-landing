@@ -25,6 +25,7 @@ test('the four generated pages use matching keys and reciprocal explicit languag
       assert.ok(match, lang + ':' + other);
       assert.equal(new URL(match[1], new URL(files[lang], base)).pathname, new URL(files[other], base).pathname);
     }
+    assert.ok(html.includes('<summary aria-label="' + lang.toUpperCase() + ' · '));
     assert.ok(!html.includes('{{'));
   }
 });
@@ -72,7 +73,7 @@ test('generated theme tokens come from facts, and the saved theme is applied bef
 });
 test('styles and scripts are local, without imports, tracking cookies or dependencies', async () => {
   const facts = JSON.parse(await readFile(new URL('../content/facts.json',import.meta.url),'utf8'));
-  for(const asset of ['tokens.css','shell.css','hero.css','sections.css','shell.js','hero.js','sections.js']){
+  for(const asset of ['tokens.css','shell.css','hero.css','sections.css','shell.js','active-section.js','hero.js','sections.js']){
     const source=await readFile(join(out,'assets',asset),'utf8');
     const inspected = asset === 'sections.js' ? source.replaceAll(facts.download.api,'').replaceAll(facts.download.fallbackPage,'') : source;
     assert.doesNotMatch(inspected,/@import\s|document\.cookie|(?:https?:)?\/\/[^\s]+\.[a-z]{2,}/i);

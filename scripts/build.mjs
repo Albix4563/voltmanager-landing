@@ -48,6 +48,7 @@ export async function build(out = join(project,'dist')) {
   for (const p of parts) {
     for (const ext of ['css','js']) await cp(join(project,'src',p,p+'.'+ext),join(assets,p+'.'+ext));
   }
+  await cp(join(project,'src','shell','active-section.js'),join(assets,'active-section.js'));
   for (const code of langs) {
     const root = code === 'it' ? './' : '../';
     const target = l => root + folder(l);

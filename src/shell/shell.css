@@ -1,7 +1,8 @@
 @font-face {font-family:Inter;src:url("./fonts/inter-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 * {box-sizing:border-box}
-html {font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--background);color:var(--text);scroll-padding-top:5rem}
+html {font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--background);color:var(--text);--section-offset:5rem}
 html:lang(zh) {font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+[data-section][id],#main {scroll-margin-top:var(--section-offset)}
 body {margin:0;font-size:1rem;line-height:1.5;overflow-wrap:anywhere}
 [hidden]{display:none!important}
 a {color:inherit;text-underline-offset:.2em}
@@ -47,7 +48,7 @@ summary:hover,.theme select:hover,.popover a:hover {background:var(--elevated)}
   .popover {inset-inline:auto 0}
   .menu:first-child .popover {inset-inline:0 auto}
 }
-@media(max-width:24rem){.bar{flex-direction:column}.toolnav{align-self:stretch}.languages .popover{inset-inline:0 auto}html{scroll-padding-top:7.5rem}}
+@media(max-width:24rem){.bar{flex-direction:column}.toolnav{align-self:stretch}.languages .popover{inset-inline:0 auto}html{--section-offset:7.5rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* Without scripting each section provides an explicit, fragment-preserving language menu. */

@@ -1,3 +1,5 @@
+import { activeSection } from './active-section.js';
+
 const themeSelect = document.querySelector('#theme');
 themeSelect.value = document.documentElement.dataset.theme;
 themeSelect.closest('label').hidden = false;
@@ -23,23 +25,27 @@ document.addEventListener('click', e => {
 });
 
 const sections = [...document.querySelectorAll('[data-section][id]')];
-const links = [...document.querySelectorAll('[data-language]')];
-function syncLanguageLinks() {
-  const offset = document.querySelector('.masthead').getBoundingClientRect().bottom + 4;
-  const atEnd = (window.scrollY > 0) && Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight;
-  const anchored = document.getElementById(location.hash.slice(1));
-  const rect = anchored?.getBoundingClientRect();
-  const current = rect && sections.includes(anchored) && rect.top >= -1 && rect.top < window.innerHeight
-    ? anchored
-    : atEnd ? sections.at(-1) : sections.filter(section => section.getBoundingClientRect().top <= offset).at(-1) ?? sections[0];
-  for (const link of links) link.hash = current?.id ?? '';
-}
-// Also update synchronously before native disclosure activation or opening a link in a new tab.
 const languageMenu = document.querySelector('.languages');
-for (const event of ['focusin','pointerdown','click','toggle']) languageMenu.addEventListener(event, syncLanguageLinks);
-syncLanguageLinks();
-for (const link of links) {
-  link.addEventListener('pointerdown', syncLanguageLinks);
-  link.addEventListener('focus', syncLanguageLinks);
-  link.addEventListener('click', syncLanguageLinks);
+const languageSummary = languageMenu.querySelector('summary');
+const links = [...languageMenu.querySelectorAll('[data-language]')];
+
+function freezeLanguageLinks() {
+  const scroller = document.scrollingElement;
+  const target = activeSection(sections.map(section => ({
+    id: section.id,
+    top: section.getBoundingClientRect().top,
+    scrollMargin: parseFloat(getComputedStyle(section).scrollMarginTop) || 0,
+  })), {
+    hash: location.hash,
+    scrollTop: scroller.scrollTop,
+    maxScroll: scroller.scrollHeight - scroller.clientHeight,
+    headerBottom: document.querySelector('.masthead').getBoundingClientRect().bottom,
+  });
+  for (const link of links) link.hash = target ?? '';
 }
+
+// The summary's click is dispatched before its native open action, regardless of input method.
+// Freeze the links at that moment; moving focus inside the menu must not change their targets.
+languageSummary.addEventListener('click', () => {
+  if (!languageMenu.open) freezeLanguageLinks();
+});
