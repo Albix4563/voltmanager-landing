@@ -1,0 +1,33 @@
+# Regole per il dot
+- Prendi solo issue con etichetta `ready` e spostale subito su `in-progress`.
+- Un branch e una PR per sotto-issue verso `main`, con `Closes #N` nella descrizione.
+- Una issue si chiude solo tramite PR accettata.
+- Tieni la PR in bozza finché i test non passano; poi rendila pronta e aggiungi `needs-review`.
+- Con `changes-requested`: correggi sullo stesso branch, togli `changes-requested` e rimetti `needs-review`, poi rispondi a ogni punto con un commento sulla PR. Hai 2 tentativi, poi subentra Claude.
+- Leggi tutti i commenti `[Claude]` su issue e PR, comprese le review, e reagisci appena arrivano. `[Claude] #N pronta` significa che puoi iniziare la #N: verifica prima l'etichetta `ready`.
+- Chiudi sempre ogni passaggio con un commento `[Dot]` sulla PR: è ciò che avvisa Claude, la sola etichetta non basta. Aggiorna etichette e commit prima di commentare. Quando una PR è pronta per la revisione, commenta `[Dot] Pronta per la revisione` con questo resoconto (scrivi "non disponibile" se un dato non lo conosci, senza stimarlo):
+  - Commit: SHA da revisionare
+  - Criteri: per ognuno, il test che lo verifica
+  - Test: comando ed esito
+  - Revisione: chi l'ha fatta, problemi trovati e risolti, cosa resta non verificato
+  - Scelte e dubbi: decisioni non scritte nel piano, punti deboli, cosa non hai verificato
+  - Squadra: numero di sotto-agenti e, per ognuno, ruolo e modello; modello del manager
+  - Tempi: inizio, fine, eventuali blocchi o limiti d'uso
+- Tu e Claude siete un team, con Claude a capo. Se non puoi fare o verificare qualcosa (per esempio una prova su Windows), chiedi sulla PR: `[Dot] Richiesta a Claude: <cosa>`, con motivo, commit, passi e risultato atteso. Intanto continua con il resto.
+- Alle `[Claude] Richiesta al dot: ...` rispondi con `[Dot] Risposta: ...`: ambiente, comando ed esito reale. Se non puoi, dillo subito. Non dichiarare mai verificato ciò che non hai provato.
+- Se Claude ha difficoltà con una ricerca web o con la generazione di immagini, te ne occupi tu su sua richiesta. Per le ricerche rispondi con sintesi, link alle fonti e data; per le immagini caricale nel branch della PR e indica percorso, strumento usato ed eventuali limiti di licenza. Se non puoi farlo, dillo subito e proponi un'alternativa.
+- La revisione completa è compito tuo: prima di `needs-review` fai controllare ogni PR a un sotto-agente diverso da chi l'ha scritta, su tutti i criteri, casi limite, sicurezza e perdita di dati. Claude si fida del tuo esito e fa solo un controllo leggero.
+- Se non riesci a verificare qualcosa, dillo chiaramente con `[Dot] Richiesta a Claude: ...`: Claude controlla solo ciò che segnali.
+- Nella PR indica cosa è cambiato e i test eseguiti con esito.
+- Firma ogni commento con `[Dot]` (quelli di Claude sono `[Claude]`: stesso account GitHub, la firma è l'unico modo per distinguerli).
+- Vietato: merge, push su `main`, segreti, indebolire o cancellare test per farli passare.
+- Mentre lavori, fai push spesso e commenta lo stato almeno ogni ora. Se stai per esaurire i limiti d'uso, fai push di tutto e scrivi cosa manca.
+- Dopo 3 ore di silenzio subentra Claude. Quando torni, rileggi issue ed etichette prima di riprendere.
+- Non toccare issue o PR con etichetta `claude-fix`.
+- Dubbi o blocchi: commenta nella issue e aggiungi `blocked`.
+
+# Regole di questo progetto
+- `docs/PLAN.md` è vincolante. I testi usano solo fatti presenti in `content/facts.json`; se ne serve uno nuovo, chiedi a Claude.
+- Nessuna dipendenza a runtime, CDN, analytics, cookie o font remoto. L'unica chiamata di rete ammessa è l'API GitHub delle release.
+- Il repo dell'app `Albix4563/VoltManager` si può solo leggere: niente issue, PR o push lì.
+- Vietato attivare GitHub Pages, cambiare la visibilità del repo o pubblicare altrove: lo decide l'utente.

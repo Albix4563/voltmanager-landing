@@ -1,0 +1,51 @@
+{
+  "verifiedOn": "2026-12-29",
+  "stableVersionChecked": "1.0.502",
+  "repository": "Albix4563/VoltManager",
+  "license": "MIT",
+  "languages": ["it", "en", "es", "zh"],
+  "download": {
+    "api": "https://api.github.com/repos/Albix4563/VoltManager/releases/latest",
+    "fallbackPage": "https://github.com/Albix4563/VoltManager/releases/latest",
+    "installerPattern": "^VoltManagerSetup-.+\\.exe$",
+    "portablePattern": "^VoltManager-portable-.+-win-x64\\.zip$",
+    "checksums": "SHA256SUMS"
+  },
+  "themes": {
+    "blue": { "background": "#0B1220", "surface": "#111B2E", "elevated": "#1A2742", "primary": "#2563EB", "secondary": "#60A5FA", "hover": "#1D4ED8", "text": "#F2F5FA", "muted": "#B0C0D8", "border": "#253759" },
+    "black": { "background": "#0A0B0E", "surface": "#121418", "elevated": "#1B1E24", "primary": "#2563EB", "secondary": "#60A5FA", "hover": "#1D4ED8", "text": "#F4F5F7", "muted": "#B0B6C2", "border": "#2A2E37" },
+    "white": { "background": "#F4F6F9", "surface": "#FFFFFF", "elevated": "#EBF0F6", "primary": "#2563EB", "secondary": "#1D4ED8", "hover": "#1D4ED8", "text": "#0F172A", "muted": "#475569", "border": "#CBD5E1" }
+  },
+  "features": [
+    "Piani rapidi Risparmio, Bilanciato e Prestazioni dall'app, dall'area di notifica e dalla jump list",
+    "Piani separati per rete elettrica e batteria",
+    "Regole CPU con pausa anti-rimbalzo",
+    "Profili per app con ripristino del piano precedente alla chiusura",
+    "Modalità gaming e rilevamento delle app pesanti",
+    "Azioni pianificate: spegnimento o sospensione dopo un intervallo; il riavvio solo con programmazione giornaliera",
+    "Mantieni PC attivo senza cambiare in modo permanente i timeout di Windows",
+    "Parametri avanzati: CPU minima e massima, boost, PCI Express",
+    "Monitoraggio di CPU, GPU, RAM, disco e processi, quando i driver espongono i dati",
+    "Sui portatili: batteria, cronologia ed esportazione CSV",
+    "Cronologia della sessione con gli ultimi 500 cambi di piano",
+    "Scorciatoie da tastiera globali"
+  ],
+  "requirements": {
+    "os": "Windows 10 64 bit (1809 o successivo) o Windows 11",
+    "source": "README dell'app; il codice non impone un controllo della versione",
+    "administrator": true
+  },
+  "privacy": [
+    "Nessuna telemetria trovata nel codice dell'app",
+    "Nessun account richiesto",
+    "Impostazioni e dati salvati sul PC in %APPDATA%\\VoltManager",
+    "La rete serve per controllare e scaricare gli aggiornamenti da GitHub; il controllo automatico è attivo di default"
+  ],
+  "forbiddenClaims": [
+    "Installer o file firmati digitalmente: il processo di build non contiene alcuna firma",
+    "Percentuali di risparmio, autonomia o prestazioni: non esistono misure",
+    "Suggerimenti energetici: assenti nella 1.0.502",
+    "Widget desktop, pulizia RAM o disco, gestione avvio, ricerca globale, controllo LAN, temperature: rimossi",
+    "Recensioni, numero di utenti o premi: non esistono dati"
+  ]
+}
