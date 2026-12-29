@@ -1,0 +1,56 @@
+@font-face {font-family:Inter;src:url("./fonts/inter-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+* {box-sizing:border-box}
+html {font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--background);color:var(--text);--section-offset:5rem}
+html:lang(zh) {font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+[data-section][id],#main {scroll-margin-top:var(--section-offset)}
+body {margin:0;font-size:1rem;line-height:1.5;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+a {color:inherit;text-underline-offset:.2em}
+a:hover {text-decoration:underline}
+:focus-visible {outline:3px solid var(--secondary);outline-offset:3px}
+#main:focus:not(:focus-visible) {outline:0}
+.skip,.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus {position:fixed;top:.5rem;left:.5rem;width:auto;height:auto;clip-path:none;z-index:10;background:var(--elevated);padding:.5rem 1rem}
+.wrap {width:min(calc(100% - 2rem),74rem);margin-inline:auto}
+.masthead {position:sticky;top:0;z-index:3;background:var(--background);border-bottom:1px solid var(--border)}
+.bar,.toolnav,.foot,.foot nav,.brand,.cta,.theme {display:flex;align-items:center}
+.bar {min-height:4rem;justify-content:space-between;gap:.5rem}
+.brand {gap:.55rem;text-decoration:none;font-weight:680;letter-spacing:-.035em;font-size:1.14rem}
+.toolnav {gap:.35rem}
+.menu,.theme {position:relative}
+summary,.theme select,.cta {cursor:pointer;font:inherit;font-weight:550;font-size:.875rem;line-height:1.3}
+summary,.theme select {display:flex;align-items:center;min-height:2.55rem;padding:.45rem .65rem;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:5px}
+summary {gap:.45rem;list-style:none}
+summary::-webkit-details-marker {display:none}
+summary::after {content:"";width:.4rem;height:.4rem;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.1rem) rotate(45deg)}
+summary:hover,.theme select:hover,.popover a:hover {background:var(--elevated)}
+.theme svg {position:absolute;pointer-events:none;left:.58rem;width:1.1rem;height:1.1rem}
+.theme select {padding-inline-start:1.95rem;font-family:inherit;max-width:9rem}
+.popover {position:absolute;inset:auto 0 auto auto;z-index:1;min-width:max-content;max-width:calc(100vw - 2rem);background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:.3rem}
+.popover a {display:block;text-decoration:none;padding:.55rem .85rem;font-size:.9rem;border-radius:4px}
+.popover a[aria-current] {color:var(--secondary);font-weight:650}
+.cta {display:inline-flex;justify-content:center;gap:.55rem;padding:.76rem 1rem;border-radius:5px;background:var(--primary);color:white;text-decoration:none;min-height:2.55rem}
+.cta:hover {background:var(--hover);text-decoration:none}
+.nav-download {padding:.55rem .8rem}
+.foot {justify-content:space-between;flex-wrap:wrap;gap:1rem;min-height:6rem;padding-block:1.5rem}
+.foot nav {gap:1.2rem;flex-wrap:wrap;font-size:.875rem;color:var(--muted)}
+@media(min-width:45rem){.wrap{width:min(calc(100% - 5rem),74rem)}}
+@media(max-width:41rem){
+  .bar {flex-wrap:wrap;align-items:start;padding-block:.62rem;row-gap:.5rem}
+  .toolnav {flex-wrap:wrap;gap:.32rem}
+  .theme select {width:2.55rem;appearance:none;color:transparent;padding:0}
+  .theme select option {background:var(--surface);color:var(--text)}
+  .theme svg {left:.72rem}
+  .nav-download .btn-label {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .nav-download {min-width:2.55rem}
+  .brand {align-self:center;font-size:1rem}
+  .brand img {width:1.65rem;height:1.65rem}
+  .popover {inset-inline:auto 0}
+  .menu:first-child .popover {inset-inline:0 auto}
+}
+@media(max-width:24rem){.bar{flex-direction:column}.toolnav{align-self:stretch}.languages .popover{inset-inline:0 auto}html{--section-offset:7.5rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Without scripting each section provides an explicit, fragment-preserving language menu. */
+.section-languages {display:inline-block;margin:.5rem 0}
+.section-languages a {display:inline-block;padding:.5rem;color:var(--secondary)}
