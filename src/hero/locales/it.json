@@ -1,6 +1,18 @@
 {
-  "platform": "Windows 10 e 11",
-  "heading": "Il piano giusto per il tuo PC.",
-  "summary": "Passa da Risparmio a Bilanciato o Prestazioni. Imposta piani diversi per la presa e la batteria, o lascia che sia l’app aperta a scegliere.",
-  "action": "Scarica VoltManager"
+  "platform": "Per Windows 10 e 11",
+  "heading": "Piani energetici,",
+  "accent": "sotto controllo.",
+  "summary": "Stacchi il caricatore o apri un gioco? VoltManager può cambiare il piano del PC per te.",
+  "action": "Scarica VoltManager",
+  "choose": "Prova un piano",
+  "saver": "Risparmio",
+  "balanced": "Bilanciato",
+  "performance": "Prestazioni",
+  "dashboard": "Panoramica",
+  "demo": "Demo",
+  "active": "Piano attivo",
+  "cpu": "Utilizzo CPU",
+  "example": "Demo interattiva · Valori di esempio",
+  "pause": "Pausa animazione",
+  "play": "Riprendi animazione"
 }

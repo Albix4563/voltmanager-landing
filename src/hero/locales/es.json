@@ -1,6 +1,18 @@
 {
-  "platform": "Windows 10 y 11",
-  "heading": "El plan de energía para tu PC.",
-  "summary": "Elige Ahorro, Equilibrado o Alto rendimiento. Usa planes distintos con el cargador o la batería, o deja que la aplicación que abras elija el plan.",
-  "action": "Descargar VoltManager"
+  "platform": "Para Windows 10 y 11",
+  "heading": "Planes de energía,",
+  "accent": "bajo control.",
+  "summary": "¿Desconectas el cargador o abres un juego? VoltManager puede cambiar el plan de energía del PC por ti.",
+  "action": "Descargar VoltManager",
+  "choose": "Prueba un plan",
+  "saver": "Ahorro",
+  "balanced": "Equilibrado",
+  "performance": "Rendimiento",
+  "dashboard": "Vista general",
+  "demo": "Demo",
+  "active": "Plan activo",
+  "cpu": "Uso de CPU",
+  "example": "Demo interactiva · Valores de ejemplo",
+  "pause": "Pausar animación",
+  "play": "Reanudar animación"
 }

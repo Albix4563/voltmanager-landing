@@ -1,7 +1,41 @@
-<section id="overview" data-section class="hero">
-  <div class="wrap hero-inner"><div class="eyebrow"><span class="indicator"></span>{{platform}}</div>
-    <h1>{{heading}}</h1><p class="lead">{{summary}}</p>
-    <a class="cta" href="{{release}}" data-release="installer"><span aria-hidden="true">↓</span>{{action}}</a>
-    {{nojs_overview}}
+<section id="overview" data-section class="hero" data-plan="balanced">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hero-kicker"><span aria-hidden="true" class="hero-led"></span>{{platform}}</p>
+      <h1>{{heading}} <span>{{accent}}</span></h1>
+      <p class="hero-lead">{{summary}}</p>
+      <a class="cta hero-download" href="{{release}}" data-release="installer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>{{action}}</a>
+      {{nojs_overview}}
+      <fieldset class="plan-pick" hidden><legend>{{choose}}</legend>
+        <div class="plan-options">
+          <label><input type="radio" name="energy-plan" value="saver"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19.5 4c0 11-2 15-8 15a6 6 0 0 1-6-6c0-6 7-6 14-9ZM4 21l10-10"/></svg>{{saver}}</span></label>
+          <label><input type="radio" name="energy-plan" value="balanced" checked><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h6l3-4 3 4h6M3 15h6l3 4 3-4h6"/></svg>{{balanced}}</span></label>
+          <label><input type="radio" name="energy-plan" value="performance"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m13.5 2-9 12H11l-.5 8 9-13H13Z"/></svg>{{performance}}</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="hero-scene">
+      <div class="hero-field" aria-hidden="true">
+        <svg class="static-field" viewBox="0 0 800 520" preserveAspectRatio="none">
+          <defs><path id="wire-fan" d="M-90 507C55 503 37 199 314 266S617 281 886 7 M-90 509C58 510 65 235 314 266S638 304 886 25 M-90 512C63 527 81 265 314 266S670 320 886 45 M-90 515C70 544 102 302 314 266S694 320 886 69 M-90 520C78 565 120 334 314 266S712 320 886 95"/></defs>
+          <use href="#wire-fan"/><use class="extra-wires" href="#wire-fan" transform="translate(0 10)"/><use class="fast-wires" href="#wire-fan" transform="translate(0 -10)"/>
+        </svg><canvas></canvas>
+      </div>
+      <div class="window-wrap">
+        <div class="demo-window" role="group" aria-labelledby="demo-caption">
+          <div class="demo-chrome"><span><img src="{{root}}assets/mark.svg" alt="" width="24" height="24">VoltManager</span><i aria-hidden="true">─ &nbsp; □ &nbsp; ×</i></div>
+          <div class="demo-body">
+            <div class="demo-eyebrow"><span>{{dashboard}}</span><span class="demo-badge">{{demo}}</span></div>
+            <p class="demo-label">{{active}}</p>
+            <div class="demo-state"><span data-state-name aria-live="polite" aria-atomic="true">{{balanced}}</span><span class="demo-index" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <div class="demo-sample">
+              <div><span>{{cpu}}</span><strong>24<span>%</span></strong></div>
+              <svg aria-hidden="true" viewBox="0 0 220 42" preserveAspectRatio="none"><path class="sample-grid" d="M0 11H220M0 30H220"/><path class="sample-trace" d="M0 31h12l3-4 4 2h10l4-8 4 6h12l5-3 4 2h8l6-12 5 10 5-3 6 4h13l6-5 5 3 5-12 4 8h9l5-2 5 4 6-2 6 1 4-9 4 8h10l5-7 6 4 5-2 5 4h9l6-5 4 3h7l4-2h10"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="demo-caption"><span id="demo-caption"><i aria-hidden="true"></i>{{example}}</span><button type="button" class="motion-button" aria-label="{{pause}}" title="{{pause}}" data-pause="{{pause}}" data-play="{{play}}" hidden><svg aria-hidden="true" viewBox="0 0 20 20"><path class="pause-icon" d="M7 4v12m6-12v12"/><path class="play-icon" d="m7 4 8 6-8 6Z"/></svg></button></div>
+      </div>
+    </div>
   </div>
 </section>

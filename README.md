@@ -39,5 +39,6 @@ I JS dei blocchi sono moduli nativi caricati separatamente.
 ### Risorse
 Inter (Latin variable, Fontsource `@fontsource-variable/inter@5.2.8`): il file
 è incluso in `assets/fonts/` insieme alla licenza OFL 1.1. In cinese si usano font
-di sistema. Il pittogramma del fulmine e gli altri piccoli segni sono SVG/CSS
-disegnati per il sito; non richiedono librerie o font di icone.
+di sistema. Il marchio in `assets/mark.svg` ridisegna la spina e il monitor del logo
+originale dell'app (`Dev:src/VoltManager/wwwroot/images/project_logo.png`).
+Gli altri segni sono SVG/CSS locali, senza librerie o font di icone.

@@ -1,6 +1,18 @@
 {
-  "platform": "Windows 10 and 11",
-  "heading": "The right power plan for your PC.",
-  "summary": "Switch between Power Saver, Balanced and High Performance. Set different plans for AC and battery, or let the app you open choose the plan.",
-  "action": "Download VoltManager"
+  "platform": "For Windows 10 and 11",
+  "heading": "Power plans,",
+  "accent": "under control.",
+  "summary": "Unplugging your charger or opening a game? VoltManager can switch your PC’s power plan for you.",
+  "action": "Download VoltManager",
+  "choose": "Try a power plan",
+  "saver": "Power saver",
+  "balanced": "Balanced",
+  "performance": "Performance",
+  "dashboard": "Overview",
+  "demo": "Demo",
+  "active": "Active plan",
+  "cpu": "CPU usage",
+  "example": "Interactive demo · Sample values",
+  "pause": "Pause animation",
+  "play": "Resume animation"
 }

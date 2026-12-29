@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><rect width="36" height="36" rx="6" fill="#2563EB"/><path fill="#fff" d="M21.8 4 9 20h8.1L14.2 32 28 15.1h-8.2z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88">
+  <!-- Monitor and mains plug, redrawn from VoltManager's project_logo.png (Dev). -->
+  <g stroke="#EDF4FF" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M29 33v-7a5 5 0 0 1 5-5h42a5 5 0 0 1 5 5v31a5 5 0 0 1-5 5H34a5 5 0 0 1-5-5v-2" fill="none" stroke-width="7"/>
+    <path d="m47 65-2 5h-5v3h30v-3h-6l-2-5Z" fill="#143158" stroke-width="2"/>
+  </g>
+  <path d="M29 33v-7a5 5 0 0 1 5-5h42a5 5 0 0 1 5 5v31a5 5 0 0 1-5 5H34a5 5 0 0 1-5-5v-2" fill="none" stroke="#17385C" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#2087FF" stroke="#2087FF" stroke-linecap="round">
+    <path d="M3 58h4c9 0 3-14 13-14h4m10-4h10m-10 7h10" stroke-width="3.5" fill="none"/>
+    <path d="M34 36v15h-7a7.5 7.5 0 0 1 0-15Z"/>
+  </g>
+</svg>
