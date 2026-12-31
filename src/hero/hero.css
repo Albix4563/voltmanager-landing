@@ -105,3 +105,12 @@ html[data-energy-plan="performance"] .page-currents {opacity:.22}
   .hero-copy::before{inset:-.5rem 0;background:radial-gradient(ellipse 54% 60% at 46% 45%,var(--background) 36%,color-mix(in srgb,var(--background) 86%,transparent) 66%,transparent 100%)}
 }
 @media(forced-colors:active){.page-currents{display:none}.inner-pick input:checked+span{outline:2px solid Highlight;outline-offset:-3px}.awake input:checked~i::before{background:Highlight}}
+/* Scroll depth: grid and wire field move together, so wires stay attached to the window. */
+@supports (animation-timeline:view()) {
+  @media (min-width:53rem) and (prefers-reduced-motion:no-preference) {
+    .hero-grid,.hero-field {animation:hero-depth linear both;animation-timeline:view();animation-range:exit}
+    .hero-grid {animation-name:hero-depth,hero-fade;animation-range:exit,exit 25% exit 100%}
+    @keyframes hero-depth {to{translate:0 18vh}}
+    @keyframes hero-fade {to{opacity:.2}}
+  }
+}
